@@ -1,0 +1,22 @@
+# Verified from Red Hat Doco
+# https://docs.redhat.com/en/documentation/openshift_container_platform/4.21/html/virtualization/networking#virt-connecting-vm-to-secondary-udn
+---
+apiVersion: k8s.ovn.org/v1
+kind: ClusterUserDefinedNetwork
+metadata:
+  name: cudn-localnet
+spec:
+  namespaceSelector: {}
+    # matchExpressions:
+    # - key: kubernetes.io/metadata.name
+    #   operator: In
+    #   values: ["red", "blue"]
+  network:
+    topology: Localnet
+    localnet:
+        role: Secondary
+        # the below label has to match the name in the nncp object
+        physicalNetworkName: localnet1
+        ipam:
+          mode: Disabled
+# ...

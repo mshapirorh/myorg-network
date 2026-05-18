@@ -1,0 +1,22 @@
+apiVersion: k8s.cni.cncf.io/v1beta1
+kind: MultiNetworkPolicy
+metadata:
+  name: mnp-deny-vlan100
+  namespace: t1ns1
+  annotations:
+    k8s.v1.cni.cncf.io/policy-for: t1ns1
+spec:
+  networkSelector:
+    matchLabels:
+      k8s.ovn.org/cudn-name: cudn-100-ipam-on
+  podSelector:
+    matchLabels:
+      app: app-ubipod
+
+
+  policyTypes:
+    - Ingress
+    - Egress
+
+  ingress: []
+  egress: []
